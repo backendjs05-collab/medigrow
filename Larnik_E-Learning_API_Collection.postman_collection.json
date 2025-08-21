@@ -1,0 +1,864 @@
+{
+  "info": {
+    "name": "Larnik E-Learning Platform API",
+    "description": "Complete API collection for the Larnik E-Learning Platform backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Student OTP Send",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"student@example.com\",\n  \"preference\": \"email\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/student/otp/send",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "student", "otp", "send"]
+            }
+          }
+        },
+        {
+          "name": "Student OTP Verify",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"student@example.com\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/student/otp/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "student", "otp", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Login (Other Roles)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"super_admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"your_refresh_token_here\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "refresh"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Super Admin",
+      "item": [
+        {
+          "name": "Create Sub Admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sub Admin Name\",\n  \"email\": \"subadmin@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"password123\",\n  \"permissions\": [\"manage_teachers\", \"manage_students\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/sub-admins",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "sub-admins"]
+            }
+          }
+        },
+        {
+          "name": "List Sub Admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/sub-admins",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "sub-admins"]
+            }
+          }
+        },
+        {
+          "name": "Approve University",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/universities/approve/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "universities", "approve", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Approve Teacher",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/teachers/approve/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "teachers", "approve", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Approve Course",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/courses/approve/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "courses", "approve", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Create Bulk Notification",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Important Update\",\n  \"message\": \"Platform maintenance scheduled\",\n  \"type\": \"email\",\n  \"filters\": {\n    \"roles\": [\"student\", \"teacher\"]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/notifications",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "notifications"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Course Management",
+      "item": [
+        {
+          "name": "Get Published Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/course/published",
+              "host": ["{{baseUrl}}"],
+              "path": ["course", "published"]
+            }
+          }
+        },
+        {
+          "name": "Get Course Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/course/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["course", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction to Web Development\",\n  \"description\": \"Learn the basics of web development\",\n  \"price\": 999,\n  \"categoryId\": \"category_id_here\",\n  \"subCategoryId\": \"subcategory_id_here\",\n  \"duration\": 120,\n  \"level\": \"beginner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/course",
+              "host": ["{{baseUrl}}"],
+              "path": ["course"]
+            }
+          }
+        },
+        {
+          "name": "Add Module",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Module 1: HTML Basics\",\n  \"description\": \"Introduction to HTML\",\n  \"order\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/course/:id/modules",
+              "host": ["{{baseUrl}}"],
+              "path": ["course", ":id", "modules"]
+            }
+          }
+        },
+        {
+          "name": "Upload Video",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "HTML Introduction Video",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Learn HTML basics",
+                  "type": "text"
+                },
+                {
+                  "key": "order",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "duration",
+                  "value": "300",
+                  "type": "text"
+                },
+                {
+                  "key": "courseId",
+                  "value": "course_id_here",
+                  "type": "text"
+                },
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/course/modules/:moduleId/videos",
+              "host": ["{{baseUrl}}"],
+              "path": ["course", "modules", ":moduleId", "videos"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student Operations",
+      "item": [
+        {
+          "name": "Get Enrolled Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/student/enrolled-courses",
+              "host": ["{{baseUrl}}"],
+              "path": ["student", "enrolled-courses"]
+            }
+          }
+        },
+        {
+          "name": "Get Course Progress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/student/courses/:courseId/progress",
+              "host": ["{{baseUrl}}"],
+              "path": ["student", "courses", ":courseId", "progress"]
+            }
+          }
+        },
+        {
+          "name": "Submit MCQ Answers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": {\n    \"mcq_id_1\": 0,\n    \"mcq_id_2\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/student/courses/:courseId/mcq-submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["student", "courses", ":courseId", "mcq-submit"]
+            }
+          }
+        },
+        {
+          "name": "Submit Course Review",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Excellent course!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/student/courses/:courseId/review",
+              "host": ["{{baseUrl}}"],
+              "path": ["student", "courses", ":courseId", "review"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Processing",
+      "item": [
+        {
+          "name": "Create Payment Order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"course_id_here\",\n  \"referralCode\": \"REF123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payment/create-order",
+              "host": ["{{baseUrl}}"],
+              "path": ["payment", "create-order"]
+            }
+          }
+        },
+        {
+          "name": "Capture Payment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razorpayOrderId\": \"order_id_here\",\n  \"razorpayPaymentId\": \"payment_id_here\",\n  \"courseId\": \"course_id_here\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payment/capture",
+              "host": ["{{baseUrl}}"],
+              "path": ["payment", "capture"]
+            }
+          }
+        },
+        {
+          "name": "Process Refund",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"payment_id_here\",\n  \"amount\": 999,\n  \"reason\": \"Student request\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payment/refund",
+              "host": ["{{baseUrl}}"],
+              "path": ["payment", "refund"]
+            }
+          }
+        },
+        {
+          "name": "Check Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/payment/status/:orderId",
+              "host": ["{{baseUrl}}"],
+              "path": ["payment", "status", ":orderId"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Referral System",
+      "item": [
+        {
+          "name": "Get Referral Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/referral/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["referral", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Get Referral Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/referral/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["referral", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Get Wallet Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/referral/wallet",
+              "host": ["{{baseUrl}}"],
+              "path": ["referral", "wallet"]
+            }
+          }
+        },
+        {
+          "name": "Request Settlement",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/referral/settlement-request",
+              "host": ["{{baseUrl}}"],
+              "path": ["referral", "settlement-request"]
+            }
+          }
+        },
+        {
+          "name": "Get Referral Link",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/referral/referral-link",
+              "host": ["{{baseUrl}}"],
+              "path": ["referral", "referral-link"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Platform Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/overview",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "overview"]
+            }
+          }
+        },
+        {
+          "name": "Get Enrollment Trends",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/enrollments/trends?period=monthly",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "enrollments", "trends"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "monthly"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Revenue Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/revenue?period=monthly",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "revenue"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "monthly"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Course Performance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/courses/performance",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "courses", "performance"]
+            }
+          }
+        },
+        {
+          "name": "Get Teacher Earnings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/teachers/earnings",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "teachers", "earnings"]
+            }
+          }
+        },
+        {
+          "name": "Export Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/export?type=daily&format=csv",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "export"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "daily"
+                },
+                {
+                  "key": "format",
+                  "value": "csv"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "University Management",
+      "item": [
+        {
+          "name": "Get University Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/university/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["university", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update University Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated University Name\",\n  \"phone\": \"9876543210\",\n  \"website\": \"https://university.edu\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/university/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["university", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Upload University Logo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "logo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/university/logo",
+              "host": ["{{baseUrl}}"],
+              "path": ["university", "logo"]
+            }
+          }
+        },
+        {
+          "name": "Add Staff Member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Staff Member Name\",\n  \"email\": \"staff@university.edu\",\n  \"phone\": \"9876543210\",\n  \"password\": \"password123\",\n  \"role\": \"admin\",\n  \"permissions\": [\"manage_courses\", \"manage_teachers\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/university/staff",
+              "host": ["{{baseUrl}}"],
+              "path": ["university", "staff"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teacher Management",
+      "item": [
+        {
+          "name": "Get Teacher Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teacher/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["teacher", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Teacher Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Teacher Name\",\n  \"phone\": \"9876543210\",\n  \"profile\": {\n    \"bio\": \"Experienced web developer\",\n    \"specialization\": [\"JavaScript\", \"React\"]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teacher/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["teacher", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Upload Teacher Photo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teacher/photo",
+              "host": ["{{baseUrl}}"],
+              "path": ["teacher", "photo"]
+            }
+          }
+        },
+        {
+          "name": "Update Bank Details",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"1234567890\",\n  \"ifscCode\": \"SBIN0001234\",\n  \"bankName\": \"State Bank of India\",\n  \"accountHolderName\": \"Teacher Name\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teacher/bank-details",
+              "host": ["{{baseUrl}}"],
+              "path": ["teacher", "bank-details"]
+            }
+          }
+        },
+        {
+          "name": "Get Teacher Earnings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teacher/earnings",
+              "host": ["{{baseUrl}}"],
+              "path": ["teacher", "earnings"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
